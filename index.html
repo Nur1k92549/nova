@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>8 Наурыз Шақырту</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  text-align:center;
+  overflow:hidden;
+
+  /* Фон ретінде жаңа сурет */
+  background-image: url('https://share.google/Z96sfZAdT9uIoTKN8');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.container{
+  margin-top:120px;
+  background: rgba(255,255,255,0.5);
+  display: inline-block;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+h1{
+  color:#c4006b;
+  font-size:36px;
+}
+
+p{
+  font-size:18px;
+}
+
+button{
+  padding:12px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  margin:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#ff2e88;
+  color:white;
+}
+
+#no{
+  background:#bbbbbb;
+  position:absolute;
+}
+
+#result{
+  margin-top:20px;
+  font-size:24px;
+  color:#c4006b;
+}
+
+.flower{
+  position:absolute;
+  font-size:26px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-100px);}
+  to{transform:translateY(100vh);}
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:up 3s linear forwards;
+}
+
+@keyframes up{
+  from{transform:translateY(0);}
+  to{transform:translateY(-300px); opacity:0;}
+}
+
+.confetti{
+  position: absolute;
+  width:10px;
+  height:10px;
+  background-color: #ff2e88;
+  opacity:0.7;
+  z-index:1000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🌷 8 Наурызға шақыру 🌷</h1>
+<p>Сізді Халықаралық әйелдер күніне арналған<br>мерекелік кешке шақырамыз!</p>
+<h2>Мерекеге келесіз бе?</h2>
+<button id="yes" onclick="yesClick()">Ия</button>
+<button id="no" onclick="noClick()">Жоқ</button>
+<div id="result"></div>
+</div>
+
+<script>
+let size = 18;
+let noCount = 0;
+
+function yesClick(){
+  document.getElementById("result").innerHTML = "🎉 Керемет! Сізді мерекеде күтеміз! 🌷";
+  for(let i=0;i<50;i++){ createConfetti(); }
+  for(let i=0;i<20;i++){ createHeart(); }
+}
+
+function noClick(){
+  noCount++;
+  let yesBtn = document.getElementById("yes");
+  let noBtn = document.getElementById("no");
+
+  // "Ия" батырмасы тез үлкейеді
+  size = size + size/2;
+  yesBtn.style.fontSize = size + "px";
+
+  // "Жоқ" батырмасын қашыру
+  let x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  let y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // Мәтіндер сен айтқандай
+  let messages = [
+    "ну неге",
+    "шынымен ба",
+    "соңғы шешімің ба",
+    "өтінемін",
+    "please 🥺",
+    "🥹"
+  ];
+
+  let message = messages[noCount - 1] || "🥹";
+  document.getElementById("result").innerHTML = message;
+}
+
+function createFlowers(){
+  let flower = document.createElement("div");
+  flower.classList.add("flower");
+  flower.innerHTML = "🌸";
+  flower.style.left = Math.random() * window.innerWidth + "px";
+  flower.style.animationDuration = 5 + Math.random()*5 + "s";
+  document.body.appendChild(flower);
+  setTimeout(()=>{flower.remove();},10000);
+}
+
+function createHeart(){
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},3000);
+}
+
+function createConfetti(){
+  let confetti = document.createElement("div");
+  confetti.classList.add("confetti");
+  confetti.style.left = Math.random()*window.innerWidth + "px";
+  confetti.style.top = Math.random()*window.innerHeight + "px";
+  confetti.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+  document.body.appendChild(confetti);
+  let fallDuration = 2000 + Math.random()*3000;
+  confetti.animate([
+    {transform: 'translateY(0) rotate(0deg)'},
+    {transform: `translateY(${window.innerHeight}px) rotate(${Math.random()*720}deg)`}
+  ], {duration: fallDuration, iterations:1});
+  setTimeout(()=>{confetti.remove();},fallDuration);
+}
+
+setInterval(createFlowers,300);
+</script>
+
+</body>
+</html>
